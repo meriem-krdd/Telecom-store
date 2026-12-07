@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise: form, paragraphs and background colour</title>
+    <style>
+        body  { font-family: Arial, sans-serif; margin: 40px; }
+        label { display: inline-block; width: 110px; }
+        p     { padding: 8px; border: 1px solid #333; width: 300px; }
+    </style>
+
+    <script>
+        // Show only the paragraph that matches the value chosen in the select.
+        // Value 0 (empty option) hides all three paragraphs.
+        function afficher() {
+            var choix = document.getElementById("paragraphe").value;
+
+            for (var i = 1; i <= 3; i++) {
+                var p = document.getElementById("par" + i);
+                if (i == choix) {
+                    p.style.display = "block";
+                } else {
+                    p.style.display = "none";
+                }
+            }
+        }
+
+        // Set the page background to the colour code of the selected option.
+        function fond() {
+            var code = document.getElementById("couleur").value;
+            document.body.style.backgroundColor = code;
+        }
+
+        // Called when the form is submitted: show the chosen values and let the
+        // user confirm (true: the form is sent) or cancel (false: nothing is sent).
+        function valider() {
+            var selPar = document.getElementById("paragraphe");
+            var selCol = document.getElementById("couleur");
+
+            var optPar = selPar.options[selPar.selectedIndex];
+            var optCol = selCol.options[selCol.selectedIndex];
+
+            var paragraphe;
+            if (optPar.value == "0") {
+                paragraphe = "none";
+            } else {
+                paragraphe = optPar.text + " (value " + optPar.value + ")";
+            }
+
+            var message = "You entered:\n"
+                        + "  - Paragraph: " + paragraphe + "\n"
+                        + "  - Colour: " + optCol.text + " (" + optCol.value + ")\n\n"
+                        + "Do you confirm?";
+
+            return confirm(message);
+        }
+
+        // Cancel button: put the form back to its initial values, then refresh
+        // the paragraphs and the background so they match those values again.
+        function annuler() {
+            document.getElementById("formulaire").reset();
+            afficher();
+            fond();
+        }
+    </script>
+</head>
+
+<!-- Apply the colour selected by default (Gray) when the page loads -->
+<body onload="fond()">
+
+    <form id="formulaire" name="formulaire" method="get" onsubmit="return valider()">
+
+        <!-- The three paragraphs, hidden from the start -->
+        <p id="par1" style="display: none;">paragraph number 1</p>
+        <p id="par2" style="display: none;">paragraph number 2</p>
+        <p id="par3" style="display: none;">paragraph number 3</p>
+
+        <!-- Choice of the paragraph to display -->
+        <label for="paragraphe">Paragraph:</label>
+        <select id="paragraphe" name="paragraphe" onchange="afficher()">
+            <option value="0"></option>
+            <option value="1">par1</option>
+            <option value="2">par2</option>
+            <option value="3">par3</option>
+        </select>
+        <br><br>
+
+        <!-- Choice of the background colour -->
+        <label for="couleur">Colour:</label>
+        <select id="couleur" name="couleur" onchange="fond()">
+            <option value="#C0C0C0">Gray</option>
+            <option value="#669999">Blue</option>
+            <option value="#99FF66">Green</option>
+        </select>
+        <br><br>
+
+        <input type="submit" value="Send">
+        <input type="button" value="Cancel" onclick="annuler()">
+    </form>
+
+</body>
+</html>
